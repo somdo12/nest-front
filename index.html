@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test API Backend</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>🚀 Test API Backend</h1>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('products')">📦 Products</button>
+            <button class="tab" onclick="showTab('create')">➕ Create Product</button>
+            <button class="tab" onclick="showTab('auth')">🔐 Authentication</button>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="products-tab" class="tab-content active">
+            <div class="card">
+                <h2>📦 All Products</h2>
+                <button onclick="loadProducts()">🔄 Load Products</button>
+                <div id="products-loading" class="loading" style="display: none;">Loading...</div>
+                <div id="products-list" class="products-grid"></div>
+                <div id="products-error" class="error" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Create Product Tab -->
+        <div id="create-tab" class="tab-content">
+            <div class="card">
+                <h2>➕ Create New Product</h2>
+                <form id="createProductForm" onsubmit="createProduct(event)">
+                    <div class="form-group">
+                        <label for="name">Product Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="e.g., iPhone 15 Pro">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" placeholder="Product description..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Price *</label>
+                        <input type="number" id="price" name="price" required placeholder="e.g., 39900">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stock">Stock *</label>
+                        <input type="number" id="stock" name="stock" required placeholder="e.g., 50">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">Product Image</label>
+                        <input type="file" id="image" name="image" accept="image/*">
+                    </div>
+
+                    <button type="submit">Create Product</button>
+                </form>
+
+                <div id="create-response" class="response" style="display: none;">
+                    <pre id="create-response-text"></pre>
+                </div>
+                <div id="create-error" class="error" style="display: none;"></div>
+                <div id="create-success" class="success" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Auth Tab -->
+        <div id="auth-tab" class="tab-content">
+            <div class="card">
+                <h2>🔐 Login</h2>
+                <form id="loginForm" onsubmit="login(event)">
+                    <div class="form-group">
+                        <label for="email">Username</label>
+                        <input type="text" id="email" name="email" required placeholder="admin">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="text" id="password" name="password" required placeholder="password">
+                    </div>
+
+                    <button type="submit">Login</button>
+                </form>
+
+                <div id="auth-response" class="response" style="display: none;">
+                    <pre id="auth-response-text"></pre>
+                </div>
+                <div id="auth-error" class="error" style="display: none;"></div>
+                <div id="auth-success" class="success" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✏️ Edit Product</h2>
+                <span class="close" onclick="closeEditModal()">&times;</span>
+            </div>
+            <form id="editProductForm" onsubmit="updateProduct(event)">
+                <input type="hidden" id="edit-id" name="id">
+                
+                <div class="form-group">
+                    <label for="edit-name">Product Name *</label>
+                    <input type="text" id="edit-name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-description">Description</label>
+                    <textarea id="edit-description" name="description"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-price">Price *</label>
+                    <input type="number" id="edit-price" name="price" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-stock">Stock *</label>
+                    <input type="number" id="edit-stock" name="stock" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-image">Change Image (optional)</label>
+                    <input type="file" id="edit-image" name="image" accept="image/*">
+                    <small style="color: #666;">Leave empty to keep current image</small>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" onclick="closeEditModal()" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Update Product</button>
+                </div>
+            </form>
+
+            <div id="edit-response" class="response" style="display: none;">
+                <pre id="edit-response-text"></pre>
+            </div>
+            <div id="edit-error" class="error" style="display: none;"></div>
+            <div id="edit-success" class="success" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
